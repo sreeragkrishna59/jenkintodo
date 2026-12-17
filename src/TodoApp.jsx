@@ -21,7 +21,7 @@ export default function TodoApp() {
   return (
     <div>
       <h1 style={{color:"red"}}>Todo App</h1>
-<h1>changing data ...........</h1>
+<h1>mmmmm</h1>
       <form onSubmit={addTodo}>
         <input
           placeholder="Add a todo"
