@@ -20,8 +20,8 @@ export default function TodoApp() {
 
   return (
     <div>
-      <h1 style={{color:"red"}}>Todo App</h1>
-<h1>Final Result</h1>
+      <h1 style={{color:"yellow"}}>Todo App</h1>
+<h1>Diginet</h1>
       <form onSubmit={addTodo}>
         <input
           placeholder="Add a todo"
