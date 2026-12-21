@@ -1,0 +1,54 @@
+pipeline{
+    agent any
+    environment{
+        DOCKER_IMAGE='todo-app'
+        CONTAINER_NAME='todo-container'
+    }
+    parameters{
+        choice(name:"ENVIRONMENT",choices:['test','prod'],description:'environment')
+    }
+  
+    stages{
+        stage('git clone'){
+            steps{
+                git 'https://github.com/sreeragkrishna59/jenkintodo.git'
+            }
+        }
+        stage('file check'){
+            steps{
+                bat 'dir'
+            }
+        }
+        stage('install'){
+            steps{
+                bat 'npm ci'
+            }
+        }
+        stage('test'){
+            when{
+                expression{
+                    params.ENVIRONMENT=='test'
+                }
+            }
+            steps{
+                bat 'npm run test'
+            }
+        }
+         stage('build'){
+            steps{
+                bat 'npm run build'
+            }
+        }
+        stage('docker image'){
+            steps{
+                bat 'docker build -t %DOCKER_IMAGE%:%BUILD_NUMBER% .'
+            }
+        }
+        stage('container'){
+            steps{
+                bat 'docker rm -f %CONTAINER_NAME% 2>NUL'
+                bat 'docker run -d --name %CONTAINER_NAME% -p 7000:3000 --restart unless-stopped %DOCKER_IMAGE%:%BUILD_NUMBER%'
+            }
+        }
+    }
+}
